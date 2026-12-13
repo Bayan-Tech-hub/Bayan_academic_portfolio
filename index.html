@@ -102,4 +102,49 @@ function showModal(title,body){document.getElementById('modalTitle').textContent
 function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}document.getElementById('closeModal').onclick=closeModal;document.getElementById('modalBackdrop').onclick=e=>{if(e.target.id==='modalBackdrop')closeModal()};
 function toast(msg){let t=document.createElement('div');t.textContent=msg;t.style='position:fixed;right:20px;bottom:20px;background:#102b50;color:white;padding:13px 18px;border-radius:9px;z-index:40;box-shadow:0 8px 25px #0002';document.body.append(t);setTimeout(()=>t.remove(),2400)}
 (async()=>{try{await initDB()}catch(e){console.error(e);alert('Your browser does not support IndexedDB. File uploads may not work.')}navigate('overview')})();
+<!-- Supabase Upload & File List -->
+<div style="margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 8px;">
+  <h3>Upload & View Portfolio Files</h3>
+  <input type="file" id="fileInput" />
+  <button onclick="uploadFile()">Upload File</button>
+  <ul id="fileList"></ul>
+</div>
+
+<script src="https://kqsjxbpnrtdbdfdoitsv.supabase.co/rest/v1/"></script>
+<script>
+  // Already connected to your bayan_portfolio project!
+  const db = supabase.createClient(
+    'https://kqsjxbpnrtdbdfdoitsv.supabase.co',
+    'sb_publishable_iNSFHvXIx9yjEROgRvZjKQ_gt3GFbwF'
+  );
+
+  // 1. Upload file to Supabase
+  async function uploadFile() {
+    const file = document.getElementById('fileInput').files[0];
+    if (!file) return alert('Choose a file first!');
+
+    const { error } = await db.storage
+      .from('portfolio-files')
+      .upload(`${Date.now()}_${file.name}`, file);
+
+    if (error) alert('Error: ' + error.message);
+    else {
+      alert('Uploaded!');
+      showFiles();
+    }
+  }
+
+  // 2. Show all uploaded files on every phone/device
+  async function showFiles() {
+    const { data } = await db.storage.from('portfolio-files').list();
+    const list = document.getElementById('fileList');
+    list.innerHTML = '';
+
+    (data || []).forEach(file => {
+      const { data: urlData } = db.storage.from('portfolio-files').getPublicUrl(file.name);
+      list.innerHTML += `<li><a href="${urlData.publicUrl}" target="_blank">${file.name}</a></li>`;
+    });
+  }
+
+  showFiles(); // Load files automatically when the page opens
 </script></body></html>
