@@ -110,41 +110,87 @@ function toast(msg){let t=document.createElement('div');t.textContent=msg;t.styl
   <ul id="fileList"></ul>
 </div>
 
-<script src="https://kqsjxbpnrtdbdfdoitsv.supabase.co/rest/v1/"></script>
-<script>
-  // Already connected to your bayan_portfolio project!
-  const db = supabase.createClient(
-    'https://kqsjxbpnrtdbdfdoitsv.supabase.co',
-    'sb_publishable_iNSFHvXIx9yjEROgRvZjKQ_gt3GFbwF'
-  );
+<!-- Supabase Upload & File List -->
+<div style="margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 8px;">
+  <h3>Upload &amp; View Portfolio Files</h3>
+  <input type="file" id="fileInput" />
+  <button id="uploadBtn" type="button">Upload File</button>
+  <p id="uploadStatus" role="status"></p>
+  <ul id="fileList"></ul>
+</div>
 
-  // 1. Upload file to Supabase
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://kqsjxbpnrtdbdfdoitsv.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_iNSFHvXIx9yjEROgRvZjKQ_gt3GFbwF';
+  const BUCKET_NAME = 'portfolio-files';
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  function sanitizeFileName(name) {
+    return name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  }
+
   async function uploadFile() {
-    const file = document.getElementById('fileInput').files[0];
-    if (!file) return alert('Choose a file first!');
+    const input = document.getElementById('fileInput');
+    const statusEl = document.getElementById('uploadStatus');
+    const file = input.files && input.files[0];
+
+    if (!file) {
+      statusEl.textContent = 'Choose a file first!';
+      return;
+    }
+
+    statusEl.textContent = 'Uploading...';
+    const filePath = `${Date.now()}_${sanitizeFileName(file.name)}`;
 
     const { error } = await db.storage
-      .from('portfolio-files')
-      .upload(`${Date.now()}_${file.name}`, file);
+      .from(BUCKET_NAME)
+      .upload(filePath, file, { upsert: false });
 
-    if (error) alert('Error: ' + error.message);
-    else {
-      alert('Uploaded!');
-      showFiles();
+    if (error) {
+      statusEl.textContent = `Upload failed: ${error.message}`;
+      return;
     }
+
+    input.value = '';
+    statusEl.textContent = 'Uploaded!';
+    await showFiles();
   }
 
-  // 2. Show all uploaded files on every phone/device
   async function showFiles() {
-    const { data } = await db.storage.from('portfolio-files').list();
     const list = document.getElementById('fileList');
-    list.innerHTML = '';
+    const statusEl = document.getElementById('uploadStatus');
+    list.textContent = '';
 
-    (data || []).forEach(file => {
-      const { data: urlData } = db.storage.from('portfolio-files').getPublicUrl(file.name);
-      list.innerHTML += `<li><a href="${urlData.publicUrl}" target="_blank">${file.name}</a></li>`;
-    });
+    const { data, error } = await db.storage
+      .from(BUCKET_NAME)
+      .list('', { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
+
+    if (error) {
+      statusEl.textContent = `Could not load files: ${error.message}`;
+      return;
+    }
+
+    (data || [])
+      .filter((item) => item.name && item.name !== '.emptyFolderPlaceholder')
+      .forEach((file) => {
+        const { data: urlData } = db.storage
+          .from(BUCKET_NAME)
+          .getPublicUrl(file.name);
+
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = urlData.publicUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = file.name;
+
+        li.appendChild(link);
+        list.appendChild(li);
+      });
   }
 
-  showFiles(); // Load files automatically when the page opens
-</script></body></html>
+  document.getElementById('uploadBtn').addEventListener('click', uploadFile);
+  showFiles();
+</script>
