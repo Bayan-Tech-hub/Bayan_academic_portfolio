@@ -1,196 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bayan Odongo | Academic Portfolio Dashboard</title>
-<style>
-:root{--navy:#102b50;--navy2:#173d6b;--gold:#e2b95b;--bg:#f3f6fb;--ink:#1b2b40;--muted:#718096;--line:#e5eaf1;--white:#fff;--red:#b93838;--green:#18845b}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
-.sidebar{background:var(--navy);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.logo{width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:18px}.brand strong{display:block;font-size:15px}.brand small{color:#c5d2e2}
-.nav-label{font-size:10px;letter-spacing:1.5px;color:#91a8c3;padding:0 12px;margin:5px 0}
-nav{display:grid;gap:6px}.nav-btn{border:0;background:transparent;color:#d6e0ec;text-align:left;padding:12px;border-radius:9px;display:flex;gap:12px;align-items:center;font-weight:600}.nav-btn:hover,.nav-btn.active{background:#24476f;color:white}.nav-btn .ico{width:20px;text-align:center}
-.sidebar-bottom{margin-top:auto;border-top:1px solid #315071;padding:18px 8px 0;color:#c5d2e2;font-size:12px;line-height:1.6}
-.main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}
-.topbar h1{font-size:18px;margin:0}.top-right{display:flex;align-items:center;gap:12px}.avatar{width:38px;height:38px;border-radius:50%;background:#e8eef7;color:var(--navy);display:grid;place-items:center;font-weight:800}
-.content{padding:30px 34px;max-width:1400px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.welcome h2{margin:0 0 6px;font-size:25px;color:var(--navy)}.welcome p{margin:0;color:var(--muted)}
-.btn{border:0;border-radius:8px;padding:11px 16px;background:var(--navy);color:white;font-weight:700}.btn:hover{background:var(--navy2)}.btn.gold{background:var(--gold);color:var(--navy)}.btn.light{background:#edf2f8;color:var(--navy)}.btn.danger{background:#fff0f0;color:var(--red)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px}.stat{display:flex;justify-content:space-between;align-items:center}.stat small{color:var(--muted);font-weight:600}.stat strong{display:block;font-size:27px;color:var(--navy);margin-top:7px}.stat-icon{width:42px;height:42px;border-radius:11px;background:#edf3fa;display:grid;place-items:center;font-size:20px}
-.grid-two{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h3{margin:0;color:var(--navy);font-size:16px}.muted{color:var(--muted)}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #d5deea;border-radius:10px}
-.list{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px}.item strong{display:block;font-size:14px}.item small{color:var(--muted)}.tag{display:inline-block;background:#edf3fa;color:var(--navy);border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}
-.section-title{margin:0 0 5px;color:var(--navy);font-size:23px}.section-sub{margin:0 0 22px;color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select{max-width:260px}
-input,textarea,select{width:100%;border:1px solid #dce3ed;border-radius:8px;padding:11px 12px;background:white;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:#7195c0;box-shadow:0 0 0 3px #e9f0f8}label{display:block;font-size:12px;font-weight:700;color:#526176;margin-bottom:7px}.field{margin-bottom:15px}textarea{min-height:100px;resize:vertical}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}.card h3{font-size:16px;margin:0 0 8px;color:var(--navy)}.card p{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}.card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.small-btn{border:0;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:700;background:#edf2f8;color:var(--navy)}.small-btn.delete{background:#fff0f0;color:var(--red)}
-.profile-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.profile-banner{background:linear-gradient(120deg,var(--navy),#28517e);color:white;border-radius:14px;padding:25px}.profile-banner h2{margin:0 0 7px}.profile-banner p{color:#d4e0ed;margin:0}
-.modal-backdrop{position:fixed;inset:0;background:#0c1d32a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:white;border-radius:14px;padding:23px;box-shadow:0 20px 60px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{margin:0;color:var(--navy)}.close{border:0;background:#edf2f8;border-radius:7px;width:32px;height:32px;font-size:20px}
-.file-link{color:#1b5c9b;font-size:12px;font-weight:700;text-decoration:none}.hidden{display:none!important}.mobile-menu{display:none}
-footer{text-align:center;color:#9aa6b5;font-size:12px;padding:25px}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;left:-270px;top:0;bottom:0;width:250px;transition:left .2s}.sidebar.open{left:0}.topbar{padding:0 16px}.mobile-menu{display:inline-block;border:0;background:#edf2f8;border-radius:8px;padding:8px 11px;margin-right:10px}.top-left{display:flex;align-items:center}.content{padding:22px 16px}.welcome{align-items:flex-start;flex-direction:column}.grid-two,.profile-layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.stats{gap:10px}.stat{padding:14px}.stat strong{font-size:23px}}
-</style></head>
-<body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="logo">BO</div><div><strong>Academic Portfolio</strong><small>Management Dashboard</small></div></div>
- <div><div class="nav-label">WORKSPACE</div><nav>
-  <button class="nav-btn active" data-page="overview"><span class="ico">▦</span>Overview</button>
-  <button class="nav-btn" data-page="profile"><span class="ico">♙</span>My Profile</button>
-  <button class="nav-btn" data-page="projects"><span class="ico">⌘</span>Projects</button>
-  <button class="nav-btn" data-page="documents"><span class="ico">▤</span>Assignments & Notes</button>
-  <button class="nav-btn" data-page="certificates"><span class="ico">♜</span>Certificates</button>
- </nav></div>
- <div><div class="nav-label">SETTINGS</div><nav><button class="nav-btn" data-page="settings"><span class="ico">⚙</span>Data & Backup</button></nav></div>
- <div class="sidebar-bottom">Personal academic workspace<br>Multimedia University of Kenya</div>
-</aside>
-<main class="main">
- <header class="topbar"><div class="top-left"><button class="mobile-menu" id="menuBtn">☰</button><h1 id="pageHeading">Overview</h1></div><div class="top-right"><span id="topName">Bayan Odongo</span><div class="avatar">BO</div></div></header>
- <div class="content" id="content"></div>
- <footer>© <span id="year"></span> Bayan Odongo · Academic Portfolio Management</footer>
-</main></div>
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Add item</h3><button class="close" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bayan | Academic Portfolio</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+:root{--navy:#102b50;--gold:#e2b95b;--bg:#f3f6fb;--line:#e3eaf2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#203047;font:15px Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;background:var(--navy);color:white}.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#102b50,#28527f);padding:20px}.login section,.panel,.stat,.item{background:white;border:1px solid var(--line);border-radius:13px;padding:20px}.login section{width:min(420px,100%)}h1,h2,h3{color:var(--navy)}label{display:block;font-size:12px;font-weight:bold;margin:12px 0 5px}input,textarea{width:100%;padding:11px;border:1px solid #d8e1ec;border-radius:8px}textarea{min-height:80px}.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{background:var(--navy);color:white;padding:22px 15px}.side button{width:100%;text-align:left;background:transparent;margin:4px 0}.side button.active,.side button:hover{background:#294d75}.main{min-width:0}.top{background:white;padding:18px 25px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.content{padding:25px;max-width:1200px;margin:auto}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat strong{display:block;font-size:28px;color:var(--navy);margin-top:8px}.muted{color:#718096;font-size:13px;line-height:1.5}.toolbar{display:flex;gap:10px;margin:15px 0}.toolbar input{max-width:300px}.item h3{margin:10px 0}.item p{overflow-wrap:anywhere}.small{padding:8px 10px;background:#edf2f8;color:var(--navy)}.danger{background:#fff0f0;color:#a22}.actions{display:flex;gap:8px;margin-top:12px}.hidden{display:none!important}.error{color:#b22;white-space:pre-wrap}.menu{display:none}@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:absolute;z-index:5;width:230px;min-height:100vh}.menu{display:inline-block}.content{padding:16px}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.top{padding:14px}}@media(max-width:480px){.grid,.stats{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}}
+</style></head><body>
+<div id="login" class="login"><section><div style="display:flex;gap:12px;align-items:center"><b style="background:var(--gold);padding:14px;border-radius:9px;color:var(--navy)">BO</b><div><b>Bayan Academic Portfolio</b><div class="muted">Secure cloud dashboard</div></div></div><h2>Administrator sign in</h2><form id="loginForm"><label>Email</label><input id="email" type="email" value="bayanodongo001@gmail.com" required><label>Password</label><input id="password" type="password" required><p><button id="loginBtn">Sign in</button></p></form><p id="loginError" class="error"></p></section></div>
+<div id="app" class="app hidden"><aside id="side" class="side"><h3 style="color:white">Bayan Portfolio</h3><p class="muted" style="color:#c3d1e0">CLOUD DASHBOARD</p><button data-page="overview" class="active">Overview</button><button data-page="profile">My Profile</button><button data-page="projects">Projects</button><button data-page="document">Assignments & Notes</button><button data-page="certificate">Certificates</button></aside><main class="main"><header class="top"><div><button class="menu" id="menu">☰</button> <b id="heading">Overview</b></div><span><span id="who" class="muted"></span> <button id="logout">Sign out</button></span></header><div id="content" class="content"></div></main></div>
 <script>
-const DB_NAME='BayanPortfolioDB', STORE='files';
-let db;
-const defaults={name:'Bayan Odongo',institution:'Multimedia University of Kenya',course:'Computer Technology',level:'Degree',email:'bayanodongo001@gmail.com',location:'Kenya',about:'I am a degree student pursuing Computer Technology at Multimedia University of Kenya. I am passionate about programming, software development, computer systems and creating practical technology solutions.'};
-let profile={...defaults,...JSON.parse(localStorage.getItem('bo_profile')||'{}')};
-let projects=JSON.parse(localStorage.getItem('bo_projects')||'[]');
-let docs=JSON.parse(localStorage.getItem('bo_docs')||'[]');
-let certs=JSON.parse(localStorage.getItem('bo_certs')||'[]');
-const content=document.getElementById('content');
+const SUPABASE_URL='https://lvohrcmlboddkgkkolbe.supabase.co',SUPABASE_KEY='sb_publishable_CUmqDuD0Qojw7ND7VVOsYQ_jxY4z4ni',db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
+let user,profile,projects=[],files=[],page='overview';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem('bo_profile',JSON.stringify(profile));localStorage.setItem('bo_projects',JSON.stringify(projects));localStorage.setItem('bo_docs',JSON.stringify(docs));localStorage.setItem('bo_certs',JSON.stringify(certs))}
-function initDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});req.onsuccess=()=>{db=req.result;resolve()};req.onerror=()=>reject(req.error)})}
-function putFile(file){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');const id=crypto.randomUUID();tx.objectStore(STORE).put({id,file,name:file.name,type:file.type});tx.oncomplete=()=>resolve(id);tx.onerror=()=>reject(tx.error)})}
-function getFile(id){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function deleteFile(id){return new Promise(resolve=>{if(!id)return resolve();const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=resolve})}
-function page(title){document.getElementById('pageHeading').textContent=title;document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===currentPage));document.getElementById('sidebar').classList.remove('open')}
-let currentPage='overview';
-function navigate(p){currentPage=p;page(({overview:'Overview',profile:'My Profile',projects:'Projects',documents:'Assignments & Notes',certificates:'Certificates',settings:'Data & Backup'})[p]);render()}
-document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
-document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
-document.getElementById('year').textContent=new Date().getFullYear();
-function render(){document.getElementById('topName').textContent=profile.name;const views={overview:overview,profile:profilePage,projects:projectsPage,documents:docsPage,certificates:certsPage,settings:settingsPage};views[currentPage]()}
-function overview(){
-content.innerHTML=`<div class="welcome"><div><h2>Welcome back, ${esc(profile.name)} 👋</h2><p>Manage your academic journey from one place.</p></div><button class="btn gold" onclick="navigate('projects')">＋ Add project</button></div>
-<div class="stats"><div class="stat"><div><small>ACADEMIC PROJECTS</small><strong>${projects.length}</strong></div><div class="stat-icon">⌘</div></div><div class="stat"><div><small>ASSIGNMENTS & NOTES</small><strong>${docs.length}</strong></div><div class="stat-icon">▤</div></div><div class="stat"><div><small>CERTIFICATES</small><strong>${certs.length}</strong></div><div class="stat-icon">♜</div></div><div class="stat"><div><small>PROFILE STATUS</small><strong style="font-size:18px">Ready</strong></div><div class="stat-icon">✓</div></div></div>
-<div class="grid-two"><section class="panel"><div class="panel-head"><h3>Recent academic projects</h3><button class="small-btn" onclick="navigate('projects')">View all</button></div>${projects.length?`<div class="list">${projects.slice(-4).reverse().map(p=>`<div class="item"><div><strong>${esc(p.title)}</strong><small>${esc(p.category)} · ${esc(p.date||'No date')}</small></div><span class="tag">Project</span></div>`).join('')}</div>`:'<div class="empty">No projects yet. Add your first academic project.</div>'}</section>
-<section class="panel"><div class="panel-head"><h3>Student profile</h3><button class="small-btn" onclick="navigate('profile')">Edit profile</button></div><div class="list"><div class="item"><div><strong>${esc(profile.name)}</strong><small>Student</small></div><span class="tag">${esc(profile.level)}</span></div><div class="item"><div><strong>${esc(profile.course)}</strong><small>${esc(profile.institution)}</small></div></div><div class="item"><div><strong>Contact email</strong><small>${esc(profile.email)}</small></div></div></div></section></div>`;
-}
-function profilePage(){content.innerHTML=`<h2 class="section-title">My Profile</h2><p class="section-sub">Keep your academic identity and contact information up to date.</p><div class="profile-layout"><div class="profile-banner"><div class="logo" style="margin-bottom:18px">BO</div><h2>${esc(profile.name)}</h2><p>${esc(profile.course)} · ${esc(profile.level)}<br>${esc(profile.institution)}</p></div><section class="panel"><form id="profileForm"><div class="field"><label>Full name</label><input name="name" required value="${esc(profile.name)}"></div><div class="field"><label>Institution</label><input name="institution" required value="${esc(profile.institution)}"></div><div class="field"><label>Course</label><input name="course" required value="${esc(profile.course)}"></div><div class="field"><label>Academic level</label><input name="level" required value="${esc(profile.level)}"></div><div class="field"><label>Contact email</label><input name="email" type="email" required value="${esc(profile.email)}"></div><div class="field"><label>Location</label><input name="location" value="${esc(profile.location)}"></div><div class="field"><label>About me</label><textarea name="about">${esc(profile.about)}</textarea></div><button class="btn" type="submit">Save profile</button></form></section></div>`;
-document.getElementById('profileForm').onsubmit=e=>{e.preventDefault();profile=Object.fromEntries(new FormData(e.target));save();render();toast('Profile saved')}}
-function projectsPage(){content.innerHTML=`<h2 class="section-title">Academic Projects</h2><p class="section-sub">Record programming projects, coursework and practical work.</p><div class="toolbar"><input id="projectSearch" placeholder="Search projects..."><select id="projectFilter"><option value="">All categories</option><option>Programming</option><option>Database</option><option>Networking</option><option>Web Development</option><option>Other</option></select><button class="btn" id="addProject">＋ Add project</button></div><div class="cards" id="projectCards"></div>`;
-function list(){let q=document.getElementById('projectSearch').value.toLowerCase(),f=document.getElementById('projectFilter').value;let arr=projects.filter(p=>(p.title+' '+p.description).toLowerCase().includes(q)&&(!f||p.category===f));document.getElementById('projectCards').innerHTML=arr.length?arr.map(p=>`<article class="card"><span class="tag">${esc(p.category)}</span><h3 style="margin-top:12px">${esc(p.title)}</h3><p>${esc(p.description)}</p><small class="muted">${esc(p.date||'')}</small><div class="card-actions"><button class="small-btn" onclick="editProject('${p.id}')">Edit</button><button class="small-btn delete" onclick="removeProject('${p.id}')">Delete</button></div></article>`).join(''):'<div class="empty">No matching projects. Add a project to get started.</div>'}
-document.getElementById('projectSearch').oninput=list;document.getElementById('projectFilter').onchange=list;document.getElementById('addProject').onclick=()=>projectModal();list()}
-function projectModal(id){let p=projects.find(x=>x.id===id)||{title:'',category:'Programming',description:'',date:''};showModal(id?'Edit project':'Add project',`<form id="itemForm"><div class="field"><label>Project title</label><input name="title" required value="${esc(p.title)}"></div><div class="field"><label>Category</label><select name="category">${['Programming','Database','Networking','Web Development','Other'].map(x=>`<option ${p.category===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Description</label><textarea name="description" required>${esc(p.description)}</textarea></div><div class="field"><label>Date</label><input type="date" name="date" value="${esc(p.date)}"></div><button class="btn">Save project</button></form>`);
-document.getElementById('itemForm').onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));if(id)projects=projects.map(x=>x.id===id?{...x,...v}:x);else projects.push({id:crypto.randomUUID(),...v});save();closeModal();render();toast('Project saved')}}
-function editProject(id){projectModal(id)}function removeProject(id){if(confirm('Delete this project?')){projects=projects.filter(p=>p.id!==id);save();render()}}
-function docsPage(){resourcePage('documents','Assignments & Notes','Upload assignments, CATs, notes and other academic documents.')}
-function certsPage(){resourcePage('certificates','Certificates','Keep your training certificates and academic achievements together.')}
-function resourcePage(kind,title,subtitle){let arr=kind==='documents'?docs:certs;content.innerHTML=`<h2 class="section-title">${title}</h2><p class="section-sub">${subtitle}</p><div class="toolbar"><input id="resourceSearch" placeholder="Search ${kind}..."><button class="btn" id="uploadBtn">＋ Upload ${kind==='documents'?'document':'certificate'}</button><input class="hidden" type="file" id="filePicker" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png"></div><div class="cards" id="resourceCards"></div>`;
-function list(){let q=document.getElementById('resourceSearch').value.toLowerCase();let a=arr.filter(x=>(x.title+' '+x.category+' '+x.fileName).toLowerCase().includes(q));document.getElementById('resourceCards').innerHTML=a.length?a.map(x=>`<article class="card"><span class="tag">${esc(x.category)}</span><h3 style="margin-top:12px">${esc(x.title)}</h3><p>${esc(x.description||x.fileName)}</p><small class="muted">${esc(x.fileName)} · ${esc(x.date||'')}</small><div class="card-actions"><button class="small-btn" onclick="openStoredFile('${x.fileId}')">Open file</button><button class="small-btn delete" onclick="removeResource('${kind}','${x.id}')">Delete</button></div></article>`).join(''):'<div class="empty">Nothing uploaded yet. Use the upload button to add a file.</div>'}
-document.getElementById('resourceSearch').oninput=list;document.getElementById('uploadBtn').onclick=()=>document.getElementById('filePicker').click();document.getElementById('filePicker').onchange=async e=>{let file=e.target.files[0];if(!file)return;let title=prompt('Enter a title for this item:',file.name.replace(/\.[^.]+$/,''));if(!title){e.target.value='';return}let category=prompt('Enter a category (e.g. Assignment, CAT, Notes, Training):',kind==='documents'?'Assignment':'Training')||'Other';try{let fileId=await putFile(file);let entry={id:crypto.randomUUID(),fileId,title,category,description:'',fileName:file.name,date:new Date().toISOString().slice(0,10)};if(kind==='documents')docs.push(entry);else certs.push(entry);save();render();toast('File uploaded and saved')}catch(err){alert('Could not save file. Check browser storage permissions.')}};
-list()}
-async function openStoredFile(id){let item=await getFile(id);if(!item){alert('File not found in this browser.');return}let url=URL.createObjectURL(item.file);let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-async function removeResource(kind,id){let arr=kind==='documents'?docs:certs,entry=arr.find(x=>x.id===id);if(!entry||!confirm('Delete this item and its stored file?'))return;await deleteFile(entry.fileId);if(kind==='documents')docs=docs.filter(x=>x.id!==id);else certs=certs.filter(x=>x.id!==id);save();render()}
-function settingsPage(){content.innerHTML=`<h2 class="section-title">Data & Backup</h2><p class="section-sub">Export a backup of your dashboard records or restore a previous backup.</p><div class="grid-two"><section class="panel"><h3>Export backup</h3><p class="muted">Download your profile, projects, document records and certificate records as a JSON file. Uploaded file contents are stored separately in this browser and are not included in this backup.</p><button class="btn" id="exportBtn">Download data backup</button></section><section class="panel"><h3>Import backup</h3><p class="muted">Restore records from a previously exported JSON backup. This replaces the current profile and lists.</p><input type="file" id="importFile" accept=".json"><button class="btn light" style="margin-top:12px" id="importBtn">Import backup</button></section></div><section class="panel" style="margin-top:18px"><h3>Storage information</h3><p class="muted">Dashboard records are saved in local browser storage. Uploaded files are saved in IndexedDB on this device and browser. Clearing browser data may remove them. Use backups and keep original documents elsewhere.</p><button class="btn danger" id="resetBtn">Reset dashboard records</button></section>`;
-document.getElementById('exportBtn').onclick=()=>{let data={profile,projects,docs,certs,exportedAt:new Date().toISOString()};downloadBlob(JSON.stringify(data,null,2),'bayan-portfolio-backup.json','application/json')};
-document.getElementById('importBtn').onclick=async()=>{let f=document.getElementById('importFile').files[0];if(!f)return alert('Choose a backup JSON file first.');try{let d=JSON.parse(await f.text());if(!d.profile||!Array.isArray(d.projects)||!Array.isArray(d.docs)||!Array.isArray(d.certs))throw Error();profile={...defaults,...d.profile};projects=d.projects;docs=d.docs;certs=d.certs;save();render();toast('Backup imported')}catch(e){alert('This backup file is invalid or unsupported.')}};
-document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset profile and all project/document/certificate records? This cannot be undone.')){profile={...defaults};projects=[];docs=[];certs=[];save();render();toast('Dashboard records reset')}}}
-function downloadBlob(data,name,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function showModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalBackdrop').classList.add('show')}
-function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}document.getElementById('closeModal').onclick=closeModal;document.getElementById('modalBackdrop').onclick=e=>{if(e.target.id==='modalBackdrop')closeModal()};
-function toast(msg){let t=document.createElement('div');t.textContent=msg;t.style='position:fixed;right:20px;bottom:20px;background:#102b50;color:white;padding:13px 18px;border-radius:9px;z-index:40;box-shadow:0 8px 25px #0002';document.body.append(t);setTimeout(()=>t.remove(),2400)}
-(async()=>{try{await initDB()}catch(e){console.error(e);alert('Your browser does not support IndexedDB. File uploads may not work.')}navigate('overview')})();
-<!-- Supabase Upload & File List -->
-<div style="margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 8px;">
-  <h3>Upload & View Portfolio Files</h3>
-  <input type="file" id="fileInput" />
-  <button onclick="uploadFile()">Upload File</button>
-  <ul id="fileList"></ul>
-</div>
-
-<!-- Supabase Upload & File List -->
-<div style="margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 8px;">
-  <h3>Upload &amp; View Portfolio Files</h3>
-  <input type="file" id="fileInput" />
-  <button id="uploadBtn" type="button">Upload File</button>
-  <p id="uploadStatus" role="status"></p>
-  <ul id="fileList"></ul>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = 'https://kqsjxbpnrtdbdfdoitsv.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_iNSFHvXIx9yjEROgRvZjKQ_gt3GFbwF';
-  const BUCKET_NAME = 'portfolio-files';
-
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-  function sanitizeFileName(name) {
-    return name.replace(/[^a-zA-Z0-9._-]/g, '_');
-  }
-
-  async function uploadFile() {
-    const input = document.getElementById('fileInput');
-    const statusEl = document.getElementById('uploadStatus');
-    const file = input.files && input.files[0];
-
-    if (!file) {
-      statusEl.textContent = 'Choose a file first!';
-      return;
-    }
-
-    statusEl.textContent = 'Uploading...';
-    const filePath = `${Date.now()}_${sanitizeFileName(file.name)}`;
-
-    const { error } = await db.storage
-      .from(BUCKET_NAME)
-      .upload(filePath, file, { upsert: false });
-
-    if (error) {
-      statusEl.textContent = `Upload failed: ${error.message}`;
-      return;
-    }
-
-    input.value = '';
-    statusEl.textContent = 'Uploaded!';
-    await showFiles();
-  }
-
-  async function showFiles() {
-    const list = document.getElementById('fileList');
-    const statusEl = document.getElementById('uploadStatus');
-    list.textContent = '';
-
-    const { data, error } = await db.storage
-      .from(BUCKET_NAME)
-      .list('', { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
-
-    if (error) {
-      statusEl.textContent = `Could not load files: ${error.message}`;
-      return;
-    }
-
-    (data || [])
-      .filter((item) => item.name && item.name !== '.emptyFolderPlaceholder')
-      .forEach((file) => {
-        const { data: urlData } = db.storage
-          .from(BUCKET_NAME)
-          .getPublicUrl(file.name);
-
-        const li = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = urlData.publicUrl;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = file.name;
-
-        li.appendChild(link);
-        list.appendChild(li);
-      });
-  }
-
-  document.getElementById('uploadBtn').addEventListener('click', uploadFile);
-  showFiles();
-</script>
+function note(s){let n=document.createElement('p');n.textContent=s;n.style='position:fixed;bottom:16px;right:16px;background:#102b50;color:white;padding:12px;border-radius:8px';document.body.append(n);setTimeout(()=>n.remove(),2500)}
+async function load(){let [a,b,c]=await Promise.all([db.from('profiles').select('*').eq('id',user.id).maybeSingle(),db.from('projects').select('*').eq('user_id',user.id).order('created_at',{ascending:false}),db.from('academic_files').select('*').eq('user_id',user.id).order('created_at',{ascending:false})]);for(let x of [a,b,c])if(x.error)throw x.error;profile=a.data;if(!profile){let r=await db.from('profiles').upsert({id:user.id,full_name:'Bayan Odongo',institution:'Multimedia University of Kenya',course:'Computer Technology',academic_level:'Degree',email:user.email}).select().single();if(r.error)throw r.error;profile=r.data}projects=b.data||[];files=c.data||[]}
+function show(){ $('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=user.email;go(page)}
+function go(p){page=p;$('heading').textContent=({overview:'Overview',profile:'My Profile',projects:'Projects',document:'Assignments & Notes',certificate:'Certificates'})[p];document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('side').classList.remove('open');render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));$('menu').onclick=()=>$('side').classList.toggle('open');
+function render(){if(page==='overview')overview();if(page==='profile')profilePage();if(page==='projects')projectPage();if(page==='document'||page==='certificate')filePage(page)}
+function overview(){$('content').innerHTML=`<h1>Welcome back, ${esc(profile.full_name)} 👋</h1><p class="muted">Your academic records are stored securely in the cloud and available across your devices.</p><div class="stats"><div class="stat">PROJECTS<strong>${projects.length}</strong></div><div class="stat">ASSIGNMENTS & NOTES<strong>${files.filter(f=>f.resource_type==='document').length}</strong></div><div class="stat">CERTIFICATES<strong>${files.filter(f=>f.resource_type==='certificate').length}</strong></div></div><div class="panel"><h3>Student profile</h3><b>${esc(profile.full_name)}</b><p class="muted">${esc(profile.course)} · ${esc(profile.academic_level)}<br>${esc(profile.institution)}<br>${esc(profile.email)}</p><button onclick="go('profile')">Edit profile</button></div>`}
+function profilePage(){$('content').innerHTML=`<h1>My Profile</h1><section class="panel"><form id="pf"><label>Full name</label><input name="full_name" required value="${esc(profile.full_name)}"><label>Email</label><input name="email" type="email" required value="${esc(profile.email)}"><label>Institution</label><input name="institution" value="${esc(profile.institution)}"><label>Course</label><input name="course" value="${esc(profile.course)}"><label>Academic level</label><input name="academic_level" value="${esc(profile.academic_level)}"><label>Location</label><input name="location" value="${esc(profile.location||'Kenya')}"><label>About me</label><textarea name="about">${esc(profile.about||'')}</textarea><p><button>Save profile</button></p></form></section>`;$('pf').onsubmit=async e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));let r=await db.from('profiles').upsert({id:user.id,...v,updated_at:new Date().toISOString()}).select().single();if(r.error)return alert(r.error.message);profile=r.data;note('Profile saved');render()}}
+function projectPage(){$('content').innerHTML=`<h1>Academic Projects</h1><div class="toolbar"><input id="q" placeholder="Search projects"><button id="add">＋ Add project</button></div><div class="grid" id="items"></div>`;const draw=()=>{let q=$('q').value.toLowerCase(),a=projects.filter(p=>(p.title+' '+(p.description||'')).toLowerCase().includes(q));$('items').innerHTML=a.length?a.map(p=>`<article class="item"><small>${esc(p.category||'Project')}</small><h3>${esc(p.title)}</h3><p>${esc(p.description||'')}</p><div class="actions"><button class="small" data-edit="${p.id}">Edit</button><button class="small danger" data-del="${p.id}">Delete</button></div></article>`).join(''):'<p class="muted">No projects yet.</p>'};$('q').oninput=draw;$('add').onclick=()=>editProject();$('items').onclick=e=>{if(e.target.dataset.edit)editProject(e.target.dataset.edit);if(e.target.dataset.del)deleteProject(e.target.dataset.del)};draw()}
+async function editProject(id){let p=projects.find(x=>x.id===id)||{},title=prompt('Project title:',p.title||'');if(title===null)return;if(!title.trim())return alert('Title is required');let category=prompt('Category:',p.category||'Coursework');if(category===null)return;let description=prompt('Description:',p.description||'');if(description===null)return;let r=id?await db.from('projects').update({title:title.trim(),category,description}).eq('id',id).eq('user_id',user.id):await db.from('projects').insert({user_id:user.id,title:title.trim(),category,description});if(r.error)return alert(r.error.message);await load();render()}
+async function deleteProject(id){if(!confirm('Delete this project?'))return;let r=await db.from('projects').delete().eq('id',id).eq('user_id',user.id);if(r.error)return alert(r.error.message);await load();render()}
+function filePage(kind){let title=kind==='document'?'Assignments & Notes':'Certificates';$('content').innerHTML=`<h1>${title}</h1><p class="muted">Upload documents to your private cloud storage. Sign in from another phone, tablet or computer to access them.</p><div class="toolbar"><input id="fq" placeholder="Search files"><button id="upload">＋ Upload file</button><input id="pick" type="file" hidden accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.txt"></div><div class="grid" id="items"></div>`;const draw=()=>{let q=$('fq').value.toLowerCase(),a=files.filter(f=>f.resource_type===kind&&(f.title+' '+f.file_name+' '+(f.category||'')).toLowerCase().includes(q));$('items').innerHTML=a.length?a.map(f=>`<article class="item"><small>${esc(f.category||kind)}</small><h3>${esc(f.title)}</h3><p>${esc(f.file_name)}</p><div class="actions"><button class="small" data-open="${f.id}">Open / Download</button><button class="small danger" data-del="${f.id}">Delete</button></div></article>`).join(''):'<p class="muted">No files uploaded yet.</p>'};$('fq').oninput=draw;$('upload').onclick=()=>$('pick').click();$('pick').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>20*1024*1024)return alert('Maximum file size is 20 MB');let title=prompt('Document title:',f.name.replace(/\.[^.]+$/,''));if(!title)return;let category=prompt('Category:',kind==='document'?'Assignment':'Training')||'Other',path=user.id+'/'+crypto.randomUUID()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');let u=await db.storage.from('academic-files').upload(path,f,{contentType:f.type||'application/octet-stream'});if(u.error)return alert(u.error.message);let r=await db.from('academic_files').insert({user_id:user.id,title:title.trim(),resource_type:kind,category,file_name:f.name,storage_path:path});if(r.error){await db.storage.from('academic-files').remove([path]);return alert(r.error.message)}await load();render();note('Uploaded to cloud')};$('items').onclick=e=>{if(e.target.dataset.open)openFile(e.target.dataset.open);if(e.target.dataset.del)removeFile(e.target.dataset.del)};draw()}
+async function openFile(id){let f=files.find(x=>x.id===id),r=await db.storage.from('academic-files').createSignedUrl(f.storage_path,60);if(r.error)return alert(r.error.message);window.open(r.data.signedUrl,'_blank','noopener')}
+async function removeFile(id){let f=files.find(x=>x.id===id);if(!confirm('Delete this file?'))return;let a=await db.storage.from('academic-files').remove([f.storage_path]);if(a.error)return alert(a.error.message);let b=await db.from('academic_files').delete().eq('id',id).eq('user_id',user.id);if(b.error)return alert(b.error.message);await load();render()}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginError').textContent='';$('loginBtn').disabled=true;let r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginBtn').disabled=false;if(r.error)return $('loginError').textContent=r.error.message;user=r.data.user;try{await load();show()}catch(err){$('loginError').textContent=err.message}};
+$('logout').onclick=async()=>{await db.auth.signOut();user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden')};
+(async()=>{let {data:{session}}=await db.auth.getSession();if(session){user=session.user;try{await load();show()}catch(e){$('loginError').textContent=e.message}}})();
+</script></body></html>
